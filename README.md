@@ -1,13 +1,21 @@
 # Metadata Collector: A Web Tool for Standardized Sequencing Metadata in Multi-centre Sequencing Projects
 
-Metadata Collector is an open-source web application designed to coordinate project- and sample-level metadata across research groups and bioinformatics core facilities. Developed in the TRR305 consortium, it provides configurable metadata properties, controlled value selection, project-level access permissions, and event-based history with retrieval of previous annotation states.
+Metadata Collector is an open-source web application designed to coordinate project- and sample-level metadata across research groups and bioinformatics core facilities. 
+Originally developed within the Bioinformatics Core of the German TRR305 research consortium, the platform provides a centralized environment in which researchers can organize projects, annotate biological samples, and maintain structured metadata using configurable properties and controlled vocabularies.
 
-What does it do?
-- Organizes sequencing metadata into projects and linked sample records.
-- Supports configurable fields and constrained input, including selected values and regular-expression validation.
-- Allows authorized contributors to access and revise project metadata.
-- Records property modifications and supports retrieval of earlier annotation states.
-- Provides structured export for downstream workflows (CSV, XLSX).
+Unlike file-based metadata management approaches, Metadata Collector maintains shared project and sample records in a PostgreSQL database and supports project-level access permissions, event-based versioning, and retrieval of previous metadata states.
+
+<ins>The platform is intended to facilitate metadata coordination between experimental research groups and centralized bioinformatics facilities throughout the lifecycle of sequencing projects.</ins>
+
+## Key Features
+
+- **Configurable metadata properties:** Define project- and assay-specific fields, including mandatory and optional information.
+- **Metadata validation:** Apply predefined values and field-specific constraints during metadata entry.
+- **Controlled vocabularies:** Standardize categorical annotations across research groups.
+- **Collaborative project management:** Allow authorized contributors to access and modify shared project and sample records.
+- **Event-based versioning:** Record metadata modifications and retrieve previous annotation states.
+- **Structured metadata export:** Export project and sample information for downstream processing and data management.
+
   
 Intended use: metadata coordination during planning, sample annotation, sequencing preparation, and bioinformatics processing. Metadata Collector is not a replacement for a laboratory information management system, ontology authoring platform, or repository submission portal.
 
@@ -24,30 +32,101 @@ More detailed information on the platform’s resources and real‑world deploym
   <img src="client/dist/images/project_dashboard.jpg" alt="Metadata Collector Project Dashboard" width="600"/>
 </p>
 
-## Architecture
-The public codebase contains a React client, a Node.js/Koa API, and PostgreSQL-backed metadata entities, properties, events, and permissions. Production deployment in TRR305 uses institutional services.
-
-## Software requirements
-Node.js: specify an actively supported version tested with the software.
-npm: specify the tested major version.
-PostgreSQL: specify the tested database version.
-Authentication: describe required OpenID Connect provider, local-development mode, and callback URL configuration.
-Required environment variables: document names and safe example values in .env.example (never publish credentials).
-
 ## Development status
 This project is intended for experimentation, testing, and feedback at this stage.
 
-## Installation and local development
-The public project currently provides package.json files for the server and client, but a complete independently tested installation sequence has not yet been established in this README.
-1. Clone the repository:
-```sh
+## Installation
+
+### Requirements
+
+Before installing Metadata Collector, ensure that the following software and services are available:
+
+- **Node.js and npm** – to run the backend and build the React frontend.
+- **PostgreSQL** – to store project, sample, and metadata records.
+- **Git** – to clone the repository.
+- **OpenID Connect (OIDC) authentication service** – to manage user authentication and access permissions.
+
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/spang-lab/metadata-collector.git
 cd metadata-collector
 ```
-2. Configure PostgreSQL and authentication according to docs/configuration.md (to be added).
-3. Install server and client dependencies using the tested package-manager commands (to be confirmed).
-4. Start the backend and frontend using the tested commands (to be confirmed).
-5. Open the documented localhost URL and perform the smoke test below.
+
+### 2. Install dependencies
+
+Install the backend dependencies:
+
+```bash
+npm install
+```
+
+Install and build the frontend:
+
+```bash
+cd client
+npm install
+npm run build
+cd ..
+```
+
+The compiled frontend will be generated in `client/dist/`.
+
+### 3. Configure PostgreSQL
+
+Create a PostgreSQL database and a dedicated application user with access to it.
+
+Update the database settings in `config/config.yaml`:
+
+```yaml
+db:
+  user: metadata_user
+  host: localhost
+  database: metadata
+  port: 5432
+```
+
+The database schema and initial metadata properties are created automatically when the application starts. No manual SQL initialization is required.
+
+### 4. Configure authentication and secrets
+
+Create a `secrets/` directory in the project root and add the following files:
+
+| File | Description |
+|---|---|
+| `postgresPassword` | PostgreSQL application-user password |
+| `clientSecret` | OIDC client secret |
+| `authReadonlyToken` | Read-only token for the configured user-information service |
+| `cookieSecret` | Secret used to sign application sessions |
+
+Configure the OIDC provider, client ID, user-index endpoint, and redirect URIs in `config/config.yaml`.
+
+Application-specific authentication credentials must be obtained from the administrator of the configured identity provider.
+
+**Security:** Keep the `secrets/` directory private and exclude it from version control.
+
+### 5. Start Metadata Collector
+
+From the repository root, run:
+
+```bash
+npm start
+```
+
+The application connects to PostgreSQL, initializes any missing database components, and starts the web server after completing authentication-service initialization.
+
+By default, the application is configured to run at:
+
+```text
+http://localhost:8088
+```
+This is required for the auth server user login
+
+**Note:** Database initialization and frontend compilation have been successfully tested. Complete application startup and browser authentication require valid institutional application credentials and remain to be verified.
+
+
+
 
 
 ## Properties
@@ -99,38 +178,7 @@ For input validation, there are several options:
 
 Test cases that are checked when reading the file during runtime can be given as `valid` and `invalid`, where the values are taken as input and validation must return `true` and `false`, respectively.
 
-## Development
 
-You will need a recent version of _nodejs_.
-
-Install the dependecies for the server and client by samplening
-
-```sh
-cd seq-meta-data
-npm install
-cd client
-npm install
-```
-
-Start the api server
-
-```sh
-cd seq-meta-data
-npm start
-```
-
-and start the development client server
-
-```sh
-cd seq-meta-data/client
-npm start
-```
-
-This will enable hot reloading for client and server changes.
-
-The default url for the server is
-http://localhost:8088, please keep the port and use "localhost" instead of "0.0.0.0".
-This is required for the auth server user login.
 
 ## API
 
