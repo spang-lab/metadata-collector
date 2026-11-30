@@ -116,14 +116,11 @@ npm start
 
 The application connects to PostgreSQL, initializes any missing database components, and starts the web server after completing authentication-service initialization.
 
-By default, the application is configured to run at:
+By default, the application is configured to run at `http://localhost:8088`.
 
-```text
-http://localhost:8088
-```
-This is required for the auth server user login
+When deploying Metadata Collector on a different host or port, ensure that the configured OIDC redirect URI matches the callback URL registered with the authentication provider.
 
-**Note:** Database initialization and frontend compilation have been successfully tested. Complete application startup and browser authentication require valid institutional application credentials and remain to be verified.
+Note: Database initialization and frontend compilation have been successfully tested. Complete application startup and browser authentication remain to be verified with valid institutional application credentials.
 
 
 
