@@ -120,7 +120,7 @@ By default, the application is configured to run at `http://localhost:8088`.
 
 When deploying Metadata Collector on a different host or port, ensure that the configured OIDC redirect URI matches the callback URL registered with the authentication provider.
 
-<ins>Browser authentication currently relies on the pre-creaion of login credential at the following link: 
+<ins>Browser authentication currently relies on the pre-creation of login credential at the following link: 
 https://auth.spang-lab.de/register</ins>
 
 
