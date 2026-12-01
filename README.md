@@ -120,7 +120,7 @@ By default, the application is configured to run at `http://localhost:8088`.
 
 When deploying Metadata Collector on a different host or port, ensure that the configured OIDC redirect URI matches the callback URL registered with the authentication provider.
 
-Note: Database initialization and frontend compilation have been successfully tested. Complete application startup and browser authentication remain to be verified with valid institutional application credentials.
+<ins>Note: Database initialization and frontend compilation have been successfully tested. Complete application startup and browser authentication remain to be verified with valid institutional application credentials.</ins>
 
 
 
