@@ -125,7 +125,41 @@ https://auth.spang-lab.de/register</ins>
 
 
 
+## Metadata template
 
+A template defines which properties are entered for a project and for each sample, and in which order. 
+The TRR305 main template (`main_template`, version 1) is provided as an example in [`config/templates.yaml`](config/templates.yaml). It contains 5 project-level fields and 45 sample-level fields.
+
+The table below lists example fields used for the TRR05 template.
+
+| Section | Level | Fields |
+|---|---|---|
+| Project information | Project | `contributors`, `description`, `overall_design`, `questionfor_analysis`, `supplementary_file`, `trr305_project` |
+| Sample description | Sample | `sample_id`, `organism`, `tissue_type`, `group`, `class`, `gender`, `cell_type`, `subject_id`, `phenotype`, `strain`, |
+| Library preparation | Sample | `sample_type`, `molecule`, `library_strategy`, `library_construction_protocol`, `library_construction_date`,`adapter`, `adapter_index_1`, `adapter_index_2`, `fragment_size` |
+| Sequencing and raw files | Sample | `read_length`,  `average_insert_size`, `read1_filename`, `read1_checksum`, `read2_filename`, `read2_checksum`, `read_instrument` |
+| Administrative | Sample | `comments`, `storage_location`, `raw_file` |
+| Data processing | Sample | `genome_build`, `pipeline`, `aligner`, `standart_deviation_insert_size`, `data_processing_person` |
+| Other | Sample | `clone` |
+
+The tables below show the template as a spreadsheet, with one column per field and one row per project or sample, in template order (scroll sideways to see all columns). The same layout is available as a spreadsheet ([`trr305_main_template_example.xlsx`](config/examples/trr305_main_template_example.xlsx)) and as a CSV file ([`trr305_main_template_example_samples.csv`](config/examples/trr305_main_template_example_samples.csv)).
+
+**Project sheet**
+
+| `contributors` | `overall_design` | `questionfor_analysis` | `supplementary_file` | `trr305_project` |
+|---|---|---|---|---|
+|   |   |   |   |   |
+
+**Sample sheet**
+
+| `sample_id` | `organism` | `tissue_type` | `group` | `class` | `gender` | `cell_type` | `subject_id` | `phenotype` | `strain` | `growth_protocol` | `treatment_protocol` | `extract_protocol` | `sample_type` | `molecule` | `library_strategy` | `library_construction_protocol` | `library_construction_date` | `adapter` | `adapter_type` | `fragment_size` | `read1_filename` | `read1_checksum` | `read2_filename` | `read2_checksum` | `read_instrument` | `genome_build` | `clone` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+
+
+
+
+Sample fields are grouped as follows: **Sample description** (14); **Library preparation** (12); **Sequencing and raw files** (10); **Administrative** (3); **Data processing** (5); **Other** (1).
 
 ## Properties
 
@@ -175,30 +209,6 @@ For input validation, there are several options:
 - if `regex` is given, all input must match the regex.
 
 Test cases that are checked when reading the file during runtime can be given as `valid` and `invalid`, where the values are taken as input and validation must return `true` and `false`, respectively.
-
-
-
-
-## Metadata templates
-
-A template defines which properties are entered for a project and for each sample, and in which order. The TRR305 main template (`main_template`, version 1) is provided as an example in [`config/templates.yaml`](config/templates.yaml). It contains 5 project-level fields and 45 sample-level fields.
-
-The table below lists example fields used for the TRR05 template.
-
-<details>
-<summary>Fields of the TRR305 main template (click to expand)</summary>
-
-| Section | Level | Fields |
-|---|---|---|
-| Project information | Project | `contributors`, `description`, `overall_design`, `questionfor_analysis`, `supplementary_file`, `trr305_project` |
-| Sample description | Sample | `sample_id`, `organism`, `tissue_type`, `group`, `class`, `gender`, `cell_type`, `subject_id`, `phenotype`, `strain`, |
-| Library preparation | Sample | `sample_type`, `molecule`, `library_strategy`, `library_construction_protocol`, `library_construction_date`,`adapter`, `adapter_index_1`, `adapter_index_2`, `fragment_size` |
-| Sequencing and raw files | Sample | `read_length`,  `average_insert_size`, `read1_filename`, `read1_checksum`, `read2_filename`, `read2_checksum`, `read_instrument` |
-| Administrative | Sample | `comments`, `storage_location`, `raw_file` |
-| Data processing | Sample | `genome_build`, `pipeline`, `aligner`, `standart_deviation_insert_size`, `data_processing_person` |
-| Other | Sample | `clone` |
-
-</details>
 
 
 
