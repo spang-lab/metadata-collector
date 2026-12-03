@@ -128,9 +128,9 @@ https://auth.spang-lab.de/register</ins>
 ## Metadata template
 
 A template defines which properties are entered for a project and for each sample, and in which order. 
-The TRR305 main template (`main_template`, version 1) is provided as an example in [`config/templates.yaml`](config/templates.yaml). It contains 5 project-level fields and 45 sample-level fields.
+The **full TRR305 main template** (`main_template`, version 1) with 5 project-level fields and 45 sample-level fields, is provided in [`config/templates.yaml`](config/templates.yaml).
 
-The table below lists example fields used for the TRR05 template.
+A **shortened example** of this template, with 5 project-level and 28 sample-level fields, is shown below as a spreadsheet, with one column per field and one row per project or sample, in template order (scroll sideways to see all columns). The same shortened example is available as a spreadsheet ([`template_example.xlsx`](config/examples/template_example.xlsx)).
 
 | Section | Level | Fields |
 |---|---|---|
@@ -141,8 +141,6 @@ The table below lists example fields used for the TRR05 template.
 | Administrative | Sample | `comments`, `storage_location`, `raw_file` |
 | Data processing | Sample | `genome_build`, `pipeline`, `aligner`, `standart_deviation_insert_size`, `data_processing_person` |
 | Other | Sample | `clone` |
-
-The tables below show the template as a spreadsheet, with one column per field and one row per project or sample, in template order (scroll sideways to see all columns). The same layout is available as a spreadsheet ([`trr305_main_template_example.xlsx`](config/examples/trr305_main_template_example.xlsx)) and as a CSV file ([`trr305_main_template_example_samples.csv`](config/examples/trr305_main_template_example_samples.csv)).
 
 **Project sheet**
 
