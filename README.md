@@ -134,25 +134,23 @@ A **shortened example** of this template, with 5 project-level and 28 sample-lev
 
 | Section | Level | Fields |
 |---|---|---|
-| Project information | Project | `contributors`, `description`, `overall_design`, `questionfor_analysis`, `supplementary_file`, `trr305_project` |
-| Sample description | Sample | `sample_id`, `organism`, `tissue_type`, `group`, `class`, `gender`, `cell_type`, `subject_id`, `phenotype`, `strain`, |
-| Library preparation | Sample | `sample_type`, `molecule`, `library_strategy`, `library_construction_protocol`, `library_construction_date`,`adapter`, `adapter_index_1`, `adapter_index_2`, `fragment_size` |
-| Sequencing and raw files | Sample | `read_length`,  `average_insert_size`, `read1_filename`, `read1_checksum`, `read2_filename`, `read2_checksum`, `read_instrument` |
-| Administrative | Sample | `comments`, `storage_location`, `raw_file` |
-| Data processing | Sample | `genome_build`, `pipeline`, `aligner`, `standart_deviation_insert_size`, `data_processing_person` |
-| Other | Sample | `clone` |
+| Project information | Project | `project_name`, `project_description`, `trr305_project`, `contributors`, `overall_design`, `questionfor_analysis` |
+| Sample description | Sample | `sample_id`, `organism`, `tissue_type`, `group`, `cell_type`, `class`, `clone`, `gender`,  `subject_id`, `phenotype`, `strain`, `treatment` |
+| Library preparation | Sample | `extract_protocol`, `sample_type`, `molecule`, `library_strategy`, `library_construction_protocol` |
+| Sequencing and raw files | Sample | `read_length`,  `read_sequencing_mode`, `average_insert_size`, `read1_filename`, `read1_checksum`, `read2_filename`, `read2_checksum`, `read_instrument` |
+
 
 **Project sheet**
 
-| `contributors` | `overall_design` | `questionfor_analysis` | `supplementary_file` | `trr305_project` |
-|---|---|---|---|---|
-|   |   |   |   |   |
+| `project_name` | `project_description` | `trr305_project` | `contributors` | `overall_design` | `questionfor_analysis` | `supplementary_file` |
+|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |
 
 **Sample sheet**
 
-| `sample_id` | `organism` | `tissue_type` | `group` | `class` | `gender` | `cell_type` | `subject_id` | `phenotype` | `strain` | `growth_protocol` | `treatment_protocol` | `extract_protocol` | `sample_type` | `molecule` | `library_strategy` | `library_construction_protocol` | `library_construction_date` | `adapter` | `adapter_type` | `fragment_size` | `read1_filename` | `read1_checksum` | `read2_filename` | `read2_checksum` | `read_instrument` | `genome_build` | `clone` |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
+| `ID` | `sample_id` | `organism` | `tissue_type` | `group` | `cell_type` | `class` | `clone` | `gender` | `subject_id` | `phenotype` | `strain` | `treatment` | `extract_protocol` | `sample_type` | `molecule` | `library_strategy` | `library_construction_protocol` | `read_length` | `read_sequencing_mode` | `average_insert_size` | `read1_filename` | `read1_checksum` | `read2_filename` | `read2_checksum` | `read_instrument` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |   |
 
 
 
