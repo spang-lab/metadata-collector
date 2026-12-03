@@ -154,9 +154,6 @@ A **shortened example** of this template, with 5 project-level and 28 sample-lev
 
 
 
-
-Sample fields are grouped as follows: **Sample description** (14); **Library preparation** (12); **Sequencing and raw files** (10); **Administrative** (3); **Data processing** (5); **Other** (1).
-
 ## Properties
 
 Every project and sample has associated properties for which users can set values.
