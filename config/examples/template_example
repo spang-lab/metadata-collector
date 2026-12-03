@@ -1,0 +1,31 @@
+# TRR305 main metadata template
+# Version: 1 | Maintainer: Bioinformatics Core, TRR305 | Licence: MIT
+# Every key below must be defined in config/properties/.
+templates:
+- name: TRR Main Template
+  version: 1
+  id: main_template
+
+  # Project-level fields (entered once per project)
+  project:
+    - contributors
+    - overall_design
+    # ...
+
+  # Sample-level fields (one row per sample)
+  columns:
+    # Sample description
+    - sample_id
+    - organism
+    - tissue_type
+    # ...
+    # Library preparation
+    - sample_type
+    - molecule
+    - library_strategy
+    # ...
+    # Sequencing and raw files
+    - read1_filename
+    # ...
+    # Data processing
+    - genome_build
