@@ -1,64 +1,61 @@
-import Koa from 'koa';
-import mount from 'koa-mount';
+import Koa from "koa";
+import mount from "koa-mount";
 
 import {
-    log,
-    COLOR,
-    createConfig,
-    getConfig,
-    createTemplates,
-    startCronJobs,
-    createUserIndex,
-} from './util/index.js';
+  log,
+  COLOR,
+  createConfig,
+  getConfig,
+  createTemplates,
+  startCronJobs,
+  createUserIndex,
+} from "./util/index.js";
 
 import {
-    logRequests,
-    error,
-    getSession,
-    getClientApp,
-    websocket,
-    indexFallback,
-} from './middleware/index.js';
+  logRequests,
+  error,
+  getSession,
+  getClientApp,
+  websocket,
+  indexFallback,
+} from "./middleware/index.js";
 
-import {
-    createClient,
-} from './openid.js';
+import { createClient } from "./openid.js";
 
-import {
-    createDb,
-} from './database/index.js';
+import { createDb } from "./database/index.js";
 
-import apiRouter from './api/router.js';
+import apiRouter from "./api/router.js";
 
 export default async () => {
-    await createConfig();
-    await createDb();
-    await createClient();
-    await createUserIndex();
-    await createTemplates();
+  await createConfig();
+  await createDb();
+  await createClient();
+  await createUserIndex();
 
-    const app = new Koa();
-    const { server, secrets } = getConfig();
-    app.use(logRequests);
-    app.use(error);
+  await createTemplates();
 
-    // keys need for signed cookies
-    app.keys = [secrets.cookieSecret];
-    const session = getSession(app);
-    app.use(session);
+  const app = new Koa();
+  const { server, secrets } = getConfig();
+  app.use(logRequests);
+  app.use(error);
 
-    const apiRoutes = apiRouter.routes();
-    app.use(apiRoutes);
+  // keys need for signed cookies
+  app.keys = [secrets.cookieSecret];
+  const session = getSession(app);
+  app.use(session);
 
-    const clientApp = getClientApp();
-    clientApp.keys = [secrets.cookieSecret];
-    app.use(mount(clientApp));
+  const apiRoutes = apiRouter.routes();
+  app.use(apiRoutes);
 
-    app.use(indexFallback);
+  const clientApp = getClientApp();
+  clientApp.keys = [secrets.cookieSecret];
+  app.use(mount(clientApp));
 
-    const appServer = app.listen(server.port);
-    appServer.on('upgrade', websocket);
-    log(`HTTP Server listening on port ${server.port}`, COLOR.YELLOW);
+  app.use(indexFallback);
 
-    startCronJobs();
+  const appServer = app.listen(server.port);
+  appServer.on("upgrade", websocket);
+  log(`HTTP Server listening on port ${server.port}`, COLOR.YELLOW);
+
+  startCronJobs();
 };

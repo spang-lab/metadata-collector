@@ -56,6 +56,10 @@ const decodeIdToken = (token) => {
 
 export const createClient = async () => {
     log('Creating OpenId client...');
+    if (!getConfig().oidc.enabled) {
+        log('OIDC disabled, skipping client creation');
+        return;
+    }
     const { oidc } = getConfig();
     const { issuer } = oidc;
     Issuer.defaultHttpOptions = { timeout: 2500 };

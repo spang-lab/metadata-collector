@@ -20,12 +20,6 @@ baseRouter.use(compress());
 
 const apiRouter = new Router();
 
-// User Management
-apiRouter.get('/login', login);
-apiRouter.get('/logout', logout);
-apiRouter.get('/callback', callback);
-apiRouter.post('/userinfo', userinfo);
-
 // Kubernetes
 apiRouter.get('/healthy', (ctx) => { ctx.body = 'ok'; });
 apiRouter.get('/mnemonic', (ctx) => { ctx.body = { data: generateMnemonic() }; });
@@ -41,6 +35,12 @@ apiRouter.use(
     dataRouter.routes(),
     dataRouter.allowedMethods(),
 );
+
+// User Management
+apiRouter.get('/login', login);
+apiRouter.get('/logout', logout);
+apiRouter.get('/callback', callback);
+apiRouter.post('/userinfo', userinfo);
 
 baseRouter.use(
     '/api/v1',

@@ -3,6 +3,12 @@ import { getClient, callback, userinfo } from '../openid.js';
 import { getConfig } from '../util/index.js';
 
 const route = async (ctx) => {
+    const { oidc } = getConfig();
+    if (!oidc.enabled) {
+        ctx.redirect('/');
+        return;
+    }
+
     const { request, session } = ctx;
     const { query } = request;
     const { error } = query;
@@ -18,7 +24,6 @@ const route = async (ctx) => {
     const tokens = await callback(client, ctx.req, session);
     const user = await userinfo(client, tokens.access_token);
 
-    const { oidc } = getConfig();
     const { sub, groups } = user;
 
     const adminGroup = groups.find((g) => g.name === oidc.admin_group);
