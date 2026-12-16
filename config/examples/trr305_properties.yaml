@@ -1,0 +1,855 @@
+# TRR305 Metadata Collector: property definitions for the TRR Main Template
+# Compatible with config/templates.yaml (main_template, version 1).
+# Import using Properties > Upload. This file defines metadata fields only.
+# The three mandatory system properties are created at startup and omitted here.
+# IDs removed; illustrative personal/sample/path examples replaced with fictional examples.
+# Original property keys, entity scopes, permissions, field types, and options retained.
+- type: project
+  key: contributors
+  permission: read
+  entity: null
+  data:
+    sortPriority: '70'
+    regex: ''
+    description: '"- Firstname Lastname <Email>".  Each contributor on a separate line.'
+    type: input
+    name: Contributors
+    examples:
+    - '- Example Researcher <researcher@example.org>'
+- type: project
+  key: overall_design
+  permission: read
+  entity: null
+  data:
+    sortPriority: '60'
+    regex: ''
+    description: Describe the experimental setup of the study, including the number of samples analyzed,
+      the presence of biological or technical replicates, and any control or reference samples.
+    type: markdown
+    name: Experiment Design
+- type: project
+  key: questionfor_analysis
+  permission: read
+  entity: null
+  data:
+    sortPriority: '50'
+    regex: ''
+    description: Describe the scientific questions addressed by the study, specifying which groups of
+      samples wanted to be compared using the same group names defined in the sample table.
+    type: markdown
+    name: Question for Analysis
+- type: project
+  key: supplementary_file
+  permission: read
+  entity: null
+  data:
+    sortPriority: '40'
+    regex: ''
+    description: If you submit a matrix table containing processed data for all samples, include the file
+      name here.
+    type: markdown
+    name: Supplementary File
+- type: project
+  key: trr305_project
+  permission: read
+  entity: null
+  data:
+    sortPriority: '80'
+    regex: ''
+    description: Specify your project identifier
+    type: input
+    name: TRR 305 Project
+    options:
+    - A01
+    - A02
+    - A03
+    - A04
+    - A05
+    - A06
+    - A07
+    - B01
+    - B02
+    - B03
+    - B04
+    - B05
+    - B06
+    - B07
+    - B08
+    - B09
+    - B10
+    - B11
+    - B12
+    - B13
+    - Z01
+    - Z02
+- type: sample
+  key: sample_id
+  permission: read
+  entity: null
+  data:
+    sortPriority: '100'
+    regex: ''
+    description: "A unique alphanumeric identifier assigned to each biological sample. \nThis field ensures\
+      \ traceability across metadata, raw data files, and analysis outputs. \nEach value must be distinct\
+      \ within the dataset."
+    type: input
+    name: Sample ID
+    fixed: true
+- type: both
+  key: organism
+  permission: read
+  entity: null
+  data:
+    sortPriority: '95'
+    regex: ''
+    description: "Indicates the species or organism from which the sample was derived. \nCommon values\
+      \ include Homo sapiens (human), Mus musculus (mouse), Danio rerio (zebrafish), Drosophila melanogaster\
+      \ (fruit fly), Saccharomyces cerevisiae (yeast), or Escherichia coli (bacteria). This field supports\
+      \ taxonomic classification and ensures compatibility with reference genomes and annotation databases."
+    type: input
+    name: Organism
+    options:
+    - Drosophila melanogaster
+    - Escherichia coli
+    - Homo sapiens
+    - Mus musculus
+    - Rattus norvegicus
+    - Zebrafish
+    fixed: true
+- type: both
+  key: tissue_type
+  permission: read
+  entity: null
+  data:
+    sortPriority: '90'
+    regex: ''
+    description: "Describes the anatomical or biological source of the sample material used for analysis.\
+      \ \nTypical values include peripheral blood, bone marrow, lymph nodes, primary tumor, metastasis,\
+      \ or cell line. This field provides essential context for interpreting molecular profiles, disease\
+      \ progression, and tissue-specific expression patterns."
+    type: input
+    name: Tissue Type
+    options:
+    - Bladder
+    - Bone marrow
+    - Brain
+    - Cell line
+    - Cerebrospinal fluid
+    - Colon
+    - Eye
+    - Heart
+    - Intestine
+    - Kidney
+    - Liver
+    - Lung
+    - Lymph node
+    - Malignant effusion
+    - Mammary fat pad
+    - Metastasis
+    - Organoids
+    - Ovary
+    - Pancreas
+    - Peripheral blood
+    - Peritoneal fluid
+    - Primary tumor
+    - Prostate
+    - Skin
+    - Spleen
+    - Stomach
+    - Testis
+    - Thyroid
+    - Uterus
+    fixed: true
+- type: sample
+  key: group
+  permission: read
+  entity: null
+  data:
+    sortPriority: '85'
+    regex: ''
+    description: "Defines the disease or health status associated with each sample. \nTypical values include\
+      \ breast cancer, lung cancer, NSCLC, melanoma, glioblastoma, or healthy (normal tissue). This field\
+      \ enables stratification of samples by pathological condition for comparative analysis, cohort grouping,\
+      \ and downstream interpretation.\n"
+    type: input
+    name: Disease Group
+    options:
+    - Basa cell carcinoma
+    - Bladder cancer
+    - Brain cancer
+    - Breast cancer
+    - Cancer of unknown primary
+    - Colo-rectal cancer
+    - Esophageal cancer
+    - Gastric cancer
+    - Healthy
+    - Kidney cancer
+    - Leukemia (All Types)
+    - Liver cancer
+    - Lung cancer
+    - Lymphoma
+    - Melanoma
+    - Neuroblastoma
+    - Ovarian cancer
+    - Pancreatic cancer
+    - Prostate cancer
+    - Testicular cancer
+    fixed: true
+- type: sample
+  key: class
+  permission: read
+  entity: null
+  data:
+    sortPriority: '75'
+    regex: ''
+    description: "Indicates the classification of each sample based on its experimental or biological\
+      \ condition. \nCommon values include wild type (WT), knock-out (KO), control (Ctrl), mutant, or\
+      \ treated. This field helps distinguish sample groups for comparative analysis and downstream interpretation."
+    type: input
+    name: Sample Type
+    options:
+    - Ctrl
+    - KO
+    - Knock-in
+    - Mutant
+    - Sham
+    - Transgene
+    - Tumor sample
+    - WT
+    fixed: true
+- type: sample
+  key: gender
+  permission: read
+  entity: null
+  data:
+    sortPriority: '65'
+    regex: ''
+    description: Specify gender of the sample, i.e. male, female
+    type: input
+    name: Gender
+    options:
+    - Female
+    - Male
+    - Mixed
+- type: sample
+  key: cell_type
+  permission: read
+  entity: null
+  data:
+    sortPriority: '80'
+    regex: ''
+    description: Specifies the cell population isolated from the tissue sample for downstream sequencing
+      or molecular analysis.
+    type: input
+    name: Cell Population
+    options:
+    - Astrocytes
+    - B cells
+    - CD4 T cells
+    - CD8 T cells
+    - Dendritic cells
+    - Endothelial cells
+    - Epithelial cells
+    - Fibroblast
+    - Lymphoblast
+    - Lymphocytes
+    - Macrophages
+    - Memory B cells
+    - Microglia
+    - Mixed cells
+    - Monocytes
+    - NK cells
+    - Neuronal cells
+    - Osteoblasts
+    - Osteoclasts
+    - Plasma cells
+    - Tumor cells
+    fixed: true
+- type: sample
+  key: subject_id
+  permission: read
+  entity: null
+  data:
+    type: input
+    name: Subject ID
+    description: 'Identify sample from multiple subjects.
+
+      e.g. In case of samples collected from three different subject (patients/mouse), specify which sample
+      belonged to different subject. e.g. subject 1, subject 2, subject 3 (also just numbers can be used)'
+    regex: ''
+    examples:
+    - subject_001
+    sortPriority: '60'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - subject_1
+    - subject_2
+    - subject_3
+- type: sample
+  key: phenotype
+  permission: read
+  entity: null
+  data:
+    sortPriority: '55'
+    regex: ''
+    description: Phenotype of the sample
+    type: input
+    name: Phenotype
+- type: sample
+  key: strain
+  permission: read
+  entity: null
+  data:
+    sortPriority: '45'
+    regex: ''
+    description: Specifies the genetic background of the mouse from which the sample was derived
+    type: input
+    name: Strain
+    options:
+    - 129/Sv
+    - A/J
+    - BALB/c
+    - C57BL/6
+    - CD-1
+    - DBA/2J
+    - FVB/N
+    - KK-Ay
+    - NOD
+    - NOD/SCID
+    - SCID (Severe Combined Immunodeficient)
+- type: sample
+  key: developmental_stage
+  permission: read
+  entity: null
+  data:
+    sortPriority: '40'
+    regex: ''
+    description: ''
+    type: input
+    name: Developmental Stage
+- type: sample
+  key: growth_protocol
+  permission: read
+  entity: null
+  data:
+    sortPriority: '30'
+    regex: ''
+    description: Describe the conditions that were used to grow or maintain organisms or cells prior to
+      extract preparation.
+    type: input
+    name: Growth Protocol
+- type: sample
+  key: treatment_protocol
+  permission: read
+  entity: null
+  data:
+    sortPriority: '25'
+    regex: ''
+    description: Describe the treatments applied to the biological material prior to extract preparation,
+      e.g. procedure used to enrich and isolate CTCs
+    type: input
+    name: Treatment Protocol
+- type: sample
+  key: extract_protocol
+  permission: read
+  entity: null
+  data:
+    sortPriority: '20'
+    regex: ''
+    description: Describe the protocols used to extract and prepare the material to be sequenced, e.g.
+      single-cell WGA followed by dsDNA reconsitution, TruI digestion and AMPure XP prufication
+    type: input
+    name: Extract Protocol
+- type: sample
+  key: sample_type
+  permission: read
+  entity: null
+  data:
+    sortPriority: '15'
+    regex: ''
+    description: "Indicates the planned molecular analysis or sequencing strategy applied to each sample.\
+      \ \nExamples include: – Single-cell WGA (Whole Genome Amplification) – Single-cell WTA (Whole Transcriptome\
+      \ Amplification) – Bulk RNA-seq – Single-cell RNA – Spatial Transcriptomics (e.g., Visium, Xenium)\
+      \ – ATAC-seq, CITE-seq, or Multiome (if applicable)"
+    type: input
+    name: Analysis Type
+    options:
+    - ATAC
+    - Bulk RNA
+    - Cell-Pool WGA
+    - Cell-Pool WGA reamp
+    - Cell-Pool WTA
+    - Cell-Pool WTA reamp
+    - ChIP
+    - Cut & Run
+    - Cut & Tag
+    - ST-Atera
+    - ST-CosMx
+    - ST-Visium
+    - ST-Xenium
+    - Single-cell RNA
+    - Single-cell WGA
+    - Single-cell WGA reamp
+    - Single-cell WTA
+    - Single-cell WTA reamp
+    - Single-nuclei RNA
+- type: sample
+  key: molecule
+  permission: read
+  entity: null
+  data:
+    sortPriority: '10'
+    regex: ''
+    description: 'Indicate the type of molecule that was extracted from the biological material.
+
+      aDNA (accessible DNA for ATAC-seq)
+
+      mRNA (messenger RNA for RNA-seq)'
+    type: input
+    name: Molecule
+    options:
+    - DNA
+    - InRNA
+    - Protein
+    - aDNA
+    - cfDNA
+    - cfRNA
+    - circRNA
+    - gDNA
+    - mRNA
+    - miRNA
+    - total RNA
+- type: sample
+  key: library_strategy
+  permission: read
+  entity: null
+  data:
+    sortPriority: '5'
+    regex: ''
+    description: 'A Short Read Archive-specific field that describes the sequencing technique for this
+      library. '
+    type: input
+    name: Library Strategy
+    options:
+    - 10X Genomics Visium
+    - 10X Genomics Visium HD
+    - 10x Genomics Chromium
+    - 10x Genomics Xenium
+    - AMPLICON (sequencing of overlapping or distinct PCR or RT-PCR products)
+    - ATAC-Seq
+    - 'Bisulfite-Seq '
+    - Bisulfite-Seq (reduced representation)
+    - CITE-Seq
+    - CLONE (genomic cloned based sequencing)
+    - ChIA-PET
+    - ChIP-Seq
+    - Cut & Run
+    - Cut & Tag
+    - DNase-Hypersensitivity
+    - FAIRE-seq
+    - MNase-Seq
+    - MRE-Seq
+    - MeDIP-Seq
+    - RIP-Seq
+    - RNA-Seq
+    - RNA-Seq full-length
+    - Smart-seq2
+    - Targeted DNA sequencing
+    - Targeted RNA sequencing
+    - Tn-Seq
+    - WGA (Whole Genome Amplification)
+    - WGS (Whole Genome Sequencing)
+    - WTS (Whole Transcriptome Sequencing)
+    - miRNA-Seq
+    - ncRNA-Seq (capture of other non-coding RNA Types, including post-translational modification as small
+      nuclear RNA)
+    - scRNA-seq
+- type: sample
+  key: library_construction_protocol
+  permission: read
+  entity: null
+  data:
+    sortPriority: '0'
+    regex: ''
+    description: "Describe the library construction protocol, e.g. Agilent SureSelect Protocol vX using\
+      \ Whole Exome Capture Panel vY, Ampli1 LowPass WGS vX, etc. \n\nIf applicatble specify the version\
+      \ of SOP used"
+    type: input
+    name: Library Construction Protocol
+    options:
+    - 10x Genomics Chromium (3′ or 5′ kits)
+    - 10x Genomics Visium
+    - Buenrostro et al. Original Protocol
+    - Illumina ATAC-seq Library Prep Kit
+    - Illumina TruSeq Stranded mRNA
+    - Lexogen QuantSeq 3′ mRNA-Seq
+    - NEBNext Ultra II DNA Library Prep Kit
+    - Nova-ST
+    - Omni-ATAC Protocol
+    - SMART-Seq2
+    - SMART-Seq3
+    - Slide-seq
+    - TARGET-seq
+    - Xenium (10x Genomics)
+- type: sample
+  key: library_construction_date
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-5'
+    regex: ''
+    description: 'Specify when the library was prepared and by whom. Please use the following format:
+      YYYY-MM-DD'
+    type: input
+    name: Library Construction Date
+    examples:
+    - '2019-06-15'
+- type: sample
+  key: library_construction_person
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-10'
+    regex: ''
+    description: Specify the Name of the individual, who constructed the library
+    type: input
+    name: Library Construction Person
+- type: sample
+  key: library_construction_outcome
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-15'
+    regex: ''
+    description: Specify the outcome of the library preparation, i.e. was the library prep successuful
+      (quality sufficient for sequencing) - indicate YES or NO
+    type: input
+    name: Library Construction Outcome
+- type: sample
+  key: adapter
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-20'
+    regex: ''
+    description: Specify the adapter sequence (may be necessary for trimming)
+    type: input
+    name: Adapter
+- type: sample
+  key: adapter_type
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-25'
+    regex: ''
+    description: Specify the Adapter Type, e.g. TruSeq HT, TruSeq LT, Nextra, SureSelect, other (3’ adapter
+      OR 5’ adapter OR Anchored 3’ adapter OR Anchored 5’ adapter OR Linked adapter OR …)
+    type: input
+    name: Adapter Type
+    options:
+    - TruSeq HT
+    - TruSeq LT
+    - Nextra
+    - SureSelect
+    - other
+    - 3’ adapter
+    - '5’ adapter '
+    - Anchored 3’ adapter
+    - Anchored 5’ adapter
+    - Linked adapter
+- type: sample
+  key: adapter_index_1
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-30'
+    regex: ''
+    description: 'Specify the sequence of the adapter index #1
+
+      Aligment to a reference genome using SMALT v2.1 '
+    type: input
+    name: Adapter Index 1
+- type: sample
+  key: adapter_index_2
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-35'
+    regex: ''
+    description: 'If applicatble, specify the sequence of the adapter index #2 (required for samples taged
+      with dual-indexing adaptors)'
+    type: input
+    name: Adapter Index 2
+- type: sample
+  key: fragment_size
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-35'
+    regex: ''
+    description: Specify average size of amplicons in the library
+    type: input
+    name: Fragment Size
+- type: sample
+  key: read_length
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-45'
+    regex: ''
+    description: "The number of bases expected in each raw sequence. \nPut 0 for variable read length\
+      \ technologies (e.g., 454, PacBio, Ion Torrent)."
+    type: input
+    name: Read Length
+- type: sample
+  key: read_sequencing_mode
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-50'
+    regex: ''
+    description: Define the mode of sequencing, i.e single-end, pair-end, etc.
+    type: input
+    name: Read Sequencing Mode
+    options:
+    - Single-end
+    - Paired-end
+- type: sample
+  key: average_insert_size
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-53'
+    regex: ''
+    description: Average size of the insert for paired-end reads (excluding adapters, linkers, etc...)
+    type: input
+    name: Average Insert Size
+- type: sample
+  key: read1_filename
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-60'
+    regex: ''
+    description: Insert the name of the file obtained from the sequencing facility for the specific sample
+      (e.g sample_001_R1.fastq.gz)
+    type: input
+    name: Read 1 Filename
+- type: sample
+  key: read1_filetype
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-65'
+    regex: ''
+    description: 'File Format, e.g fastq
+
+      '
+    type: input
+    name: Read 1 Filetype
+    options:
+    - fastq
+    - Illumina native qseq
+    - Illumina native
+    - SOLiD native csfasta
+    - SOLiD native qual
+    - sff
+- type: sample
+  key: read1_checksum
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-70'
+    regex: ''
+    description: MD5 checksum of the file. This helps us verify that the file transfer was complete and
+      didn't corrupt your file.
+    type: input
+    name: Read 1 Checksum
+- type: sample
+  key: read2_filename
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-80'
+    regex: ''
+    description: Insert the name of the file obtained from the sequencing facility for the specific sample
+      (e.g 244728_R2.fastq.gz)
+    type: input
+    name: Read 2 Filename
+- type: sample
+  key: read2_filetype
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-85'
+    regex: ''
+    description: File Format, e.g fastq
+    type: input
+    name: Read 2 Filetype
+    options:
+    - fastq
+    - Illumina native qseq
+    - illumina native
+    - SOLiD native csfasta
+    - SOLiD native qual
+    - sff
+- type: sample
+  key: read2_checksum
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-90'
+    regex: ''
+    description: MD5 checksum of the file. This helps us verify that the file transfer was complete and
+      didn't corrupt your file.
+    type: input
+    name: Read 2 Checksum
+- type: sample
+  key: read_instrument
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-95'
+    regex: ''
+    description: Illumina Model Name
+    type: input
+    name: Read Instrument
+    options:
+    - AB 5500 Genetic Analyzer
+    - AB 5500xl Genetic Analyzer
+    - BGI DNBSEQ-G400
+    - BGI DNBSEQ-G50
+    - BGI DNBSEQ-T7
+    - BGISEQ-100
+    - BGISEQ-1000
+    - 'BGISEQ-50 '
+    - BGISEQ-500
+    - Helicos HeliScope
+    - Illumina HiSeq 1000
+    - Illumina HiSeq 2000
+    - Illumina HiSeq 3000
+    - Illumina HiSeq 4000
+    - Illumina HiSeq X
+    - Illumina MiSeq
+    - Illumina MiniSeq
+    - Illumina NextSeq 1000
+    - Illumina NextSeq 2000
+    - Illumina NextSeq 500
+    - Illumina NextSeq 550
+    - Illumina NovaSeq 6000
+    - Illumina iSeq 100
+    - Ion S5 System
+    - Ion Torrent PGM
+    - Oxford Nanopore GridION
+    - Oxford Nanopore MinION
+    - Oxford Nanopore PromethION
+    - PacBio RS
+    - PacBio Sequel
+    - PacBio Sequel II
+- type: both
+  key: comments
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-100'
+    regex: ''
+    description: ''
+    type: markdown
+    name: Comments
+- type: sample
+  key: storage_location
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-105'
+    regex: ''
+    description: Specify physical location, where the processed data was stored.
+    type: input
+    name: Storage Location
+    examples:
+    - /path/to/example/processed_data
+- type: sample
+  key: raw_file
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-110'
+    regex: ''
+    description: 'The name of the files containing the raw data.
+
+      '
+    type: input
+    name: Raw File
+- type: both
+  key: genome_build
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-115'
+    regex: ''
+    description: "UCSC or NCBI genome build number (e.g., GRCh36/hg18, Human NCBI genome build 36, etc...),\
+      \ or reference sequence used for read alignment. \n"
+    type: input
+    name: Genome Build
+    options:
+    - Human GRCh38/hg38
+    - Human GRCh37/hg19
+    - Human GRCh36/hg18
+    - Mouse GRCm38/mm39
+    - Mouse GRCm38/mm10
+    - Mouse NCBI37/mm9
+    - Rat mRatBN7.2/rn7
+    - Rat RGSC 6.0/rm6
+    - Rat RGSC 5.0/rm5
+- type: sample
+  key: pipeline
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-130'
+    regex: ''
+    description: Describe the bioinformatics data pipeline
+    type: markdown
+    name: Pipeline
+- type: sample
+  key: aligner
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-135'
+    regex: ''
+    description: Which software was used to align the reads
+    type: input
+    name: Aligner
+- type: sample
+  key: standart_deviation_insert_size
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-55'
+    regex: ''
+    description: Standard deviation of insert size
+    type: input
+    name: Standart Deviation (Insert Size)
+- type: both
+  key: data_processing_person
+  permission: read
+  entity: null
+  data:
+    sortPriority: '-145'
+    regex: ''
+    description: specify name of the individual, who processed the sequencing data
+    type: input
+    name: Data Processing Person
+- type: sample
+  key: clone
+  permission: read
+  entity: null
+  data:
+    sortPriority: '70'
+    regex: ''
+    description: Identify the cellular clones
+    type: input
+    name: Clone
