@@ -231,9 +231,9 @@ ss -ltn 'sport = :8088'
 No listening process should be present.
 
 ---
-#### A7. Start Metadata Collector in reviewer mode
+#### A7. Start Metadata Collector in test mode
 
-The supplied TRR305 main template references 50 custom definitions: five project fields and 45 sample columns. The sanitized definitions are included in [`config/examples/trr305_properties.yaml`](config/examples/trr305_properties.yaml), separate from the mandatory system definitions. The application adds them automatically through an optional seed loader in [`src/database/init_properties.js`](src/database/init_properties.js).
+The supplied TRR 305 main template references 50 custom definitions: five project fields and 45 sample columns. The sanitized definitions are included in [`config/examples/trr305_properties.yaml`](config/examples/trr305_properties.yaml), separate from the mandatory system definitions. The application adds them automatically through an optional seed loader in [`src/database/init_properties.js`](src/database/init_properties.js).
 
 From the repository root, confirm that both the seed file and the matching loader are present:
 
@@ -252,7 +252,7 @@ METADATA_COLLECTOR_PROPERTY_SEED=config/examples/trr305_properties.yaml npm star
 
 The seed loader validates the custom properties and creates missing keys, in addition to the three mandatory system properties. Existing keys are skipped rather than overwritten. Use a new database for a clean test. No manual property upload is required, and no existing project or sample data are imported. Because `oidc.enabled` is `false` (A4), the application starts without an OIDC login. The property seed variable initializes only the metadata definitions; it does not itself disable authentication.
 
-The startup log should report database initialization, creation of the missing properties (including `contributors`, `overall_design`, and the other TRR305 keys), and finally:
+The startup log should report database initialization, creation of the missing properties (including `contributors`, `overall_design`, and the other 305 keys), and finally:
 
 ```text
 OIDC disabled, skipping client creation
@@ -269,7 +269,7 @@ psql -h 127.0.0.1 -p 5432 -U metadata_reviewer_user \
     -d metadata_reviewer -W -c "SELECT COUNT(*) FROM properties;"
 ```
 
-The expected count for a new database with the TRR305 seed is **53** (three mandatory plus 50 custom properties). If the count is only three, verify the startup environment variable and the seed-loader code. Plain `npm start` without the seed variable does not create the optional TRR305 properties on a fresh database.
+The expected count for a new database with the 305 seed is **53** (three mandatory plus 50 custom properties). If the count is only three, verify the startup environment variable and the seed-loader code. Plain `npm start` without the seed variable does not create the optional 305 properties on a fresh database.
 
 ---
 #### A8. Open the reviewer interface without logging in
