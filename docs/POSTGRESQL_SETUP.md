@@ -24,43 +24,61 @@ cd "$HOME/src/postgresql-16.13"
 
 The `--without-readline` option accommodates hosts lacking the Readline development library. It disables interactive command-line editing/history in `psql`, not database connectivity. If other build dependencies are missing, consult the [PostgreSQL build requirements](https://www.postgresql.org/docs/16/install-requirements.html).
 
-## 2. Activate and initialize PostgreSQL
+## 2. Activate PostgreSQL and check the prerequisites
 
 ```bash
 export PATH="$HOME/local/postgresql-16/bin:$PATH"
 psql --version
 pg_ctl --version
+initdb --version
 ```
 
-Initialize a **new** private database cluster only if `$HOME/postgres-data` does not already exist. Choose a strong password for the PostgreSQL administrator `metadata_admin` when prompted.
+All three commands should report version `16.13`.
+
+```bash
+ss -ltn 'sport = :5432'
+ls -ld "$HOME/postgres-data"
+```
+
+For a new installation, port 5432 must be free (no listening row), and `ls` should report `No such file or directory`. If another service occupies the port, do not stop or reuse it; arrange a free port and change the Metadata Collector configuration accordingly. Never initialize over an existing cluster.
+
+## 3. Initialize a new PostgreSQL cluster
+
+Run this once, only for a new private data directory. Choose a strong password for the PostgreSQL administrator `metadata_admin` when prompted.
 
 ```bash
 umask 077
 initdb -D "$HOME/postgres-data" \
-    --username=metadata_admin --auth=scram-sha-256 --pwprompt
+    --username=metadata_admin \
+    --auth=scram-sha-256 \
+    --pwprompt
 ```
 
-## 3. Start and verify the database
+This creates the database files and enables password authentication. Do not start the server unless initialization succeeds.
 
-Check port 5432 before starting; if occupied, do not stop or reuse another service. Arrange a different available port and update the Metadata Collector configuration accordingly.
-
-```bash
-ss -ltn 'sport = :5432'
-```
-
-If the port is free and the cluster initialization succeeded:
+## 4. Start PostgreSQL on localhost
 
 ```bash
 pg_ctl -D "$HOME/postgres-data" \
     -l "$HOME/postgres-data/postgres.log" \
     -o "-h 127.0.0.1 -p 5432" start
+```
 
+Expected output: `server started`. The listener is restricted to loopback; do not expose this test database publicly. If you have already initialized this cluster, use `pg_ctl -D "$HOME/postgres-data" status` before starting and skip step 3.
+
+## 5. Confirm that PostgreSQL is running and accessible
+
+```bash
+pg_ctl -D "$HOME/postgres-data" status
 pg_isready -h 127.0.0.1 -p 5432
+
 psql -h 127.0.0.1 -p 5432 -U metadata_admin -d postgres \
     -W -c "SELECT current_user, current_database();"
 ```
 
-The database listener must remain local, and the password-protected test cluster must not be exposed publicly. Return to the [main Metadata Collector README](../README.md) to create the dedicated application role and reviewer database (step A3).
+Expected results: `server is running`, `accepting connections`, and `metadata_admin | postgres` after entering the administrator password.
+
+Return to the [main Metadata Collector README](../README.md), step A2 (clone/install) and step A3 (create the dedicated application role and reviewer database). Use the same `metadata_admin` password, not a system administrator account.
 
 To stop this cluster after testing (stop Metadata Collector first):
 
