@@ -228,7 +228,7 @@ Do not start the authentication-disabled instance if the restriction is not in p
 ss -ltn 'sport = :8088'
 ```
 
-No listening process should be present. Do not publish the port or use the unmodified development database launcher with broadly exposed ports or trust authentication on a shared or network-accessible host.
+No listening process should be present.
 
 ---
 #### A7. Start Metadata Collector in reviewer mode
