@@ -61,11 +61,11 @@ The application should display **Dev mode** and the **New Project** button witho
 Before installing Metadata Collector, ensure that the following software and services are available:
 
 - **Node.js and npm** – to run the backend and build the React frontend.
-- **PostgreSQL** – to store project, sample, and metadata records. [PostgreSQL Installation Guide](docs/POSTGRESQL_SETUP.md)
-for a local installation without administrator privileges.
+- **PostgreSQL** – to store project, sample, and metadata records.
 - **Git** – to clone the repository.
 - **OpenID Connect (OIDC) authentication service** – to manage user authentication and access permissions.
 
+**If PostgreSQL is missing and you do not have administrator privileges**, follow the [Local PostgreSQL Installation Guide](docs/POSTGRESQL_SETUP.md) to download, compile, initialize and start a private PostgreSQL instance. Return here when the database is running.
 
 The standalone installation was tested on Linux using Metadata Collector 0.6.5, Node.js 24.22.3, npm 11.19.1, and PostgreSQL 16.13. 
 The following commands assume Bash. 
