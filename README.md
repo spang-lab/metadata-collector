@@ -233,7 +233,9 @@ No listening process should be present.
 ---
 #### A7. Start Metadata Collector in test mode
 
-The supplied TRR 305 main template references 50 custom definitions: five project fields and 45 sample columns. The sanitized definitions are included in [`config/examples/trr305_properties.yaml`](config/examples/trr305_properties.yaml), separate from the mandatory system definitions. The application adds them automatically through an optional seed loader in [`src/database/init_properties.js`](src/database/init_properties.js).
+The supplied TRR 305 main template references 50 custom definitions: five project fields and 45 sample columns. 
+The sanitized definitions are included in [`config/examples/trr305_properties.yaml`](config/examples/trr305_properties.yaml), separate from the mandatory system definitions. 
+The application adds them automatically through an optional seed loader in [`src/database/init_properties.js`](src/database/init_properties.js).
 
 From the repository root, confirm that both the seed file and the matching loader are present:
 
@@ -242,15 +244,14 @@ test -f config/examples/trr305_properties.yaml && \
     grep -n 'METADATA_COLLECTOR_PROPERTY_SEED' src/database/init_properties.js
 ```
 
-If the file or loader is missing, use a repository revision containing both. Merely downloading the YAML file is not sufficient to initialize the definitions.
-
-**Run the following command in your terminal, from the repository root, not from `client/`:**
+** Start Metadata Collector
+Run the following command in your terminal, from the repository root, not from `client/`:**
 
 ```bash
 METADATA_COLLECTOR_PROPERTY_SEED=config/examples/trr305_properties.yaml npm start
 ```
 
-The seed loader validates the custom properties and creates missing keys, in addition to the three mandatory system properties. Existing keys are skipped rather than overwritten. Use a new database for a clean test. No manual property upload is required, and no existing project or sample data are imported. Because `oidc.enabled` is `false` (A4), the application starts without an OIDC login. The property seed variable initializes only the metadata definitions; it does not itself disable authentication.
+No manual property upload is required, and no existing project or sample data are imported. Because `oidc.enabled` is `false` (A4), the application starts without an OIDC login. The property seed variable initializes only the metadata definitions; it does not itself disable authentication.
 
 The startup log should report database initialization, creation of the missing properties (including `contributors`, `overall_design`, and the other 305 keys), and finally:
 
@@ -259,17 +260,6 @@ OIDC disabled, skipping client creation
 HTTP Server listening on port 8088
 Cron Job Done.
 ```
-
-Keep the application terminal open. From another terminal on the server, verify the local listener and property count:
-
-```bash
-ss -ltn 'sport = :8088'
-
-psql -h 127.0.0.1 -p 5432 -U metadata_reviewer_user \
-    -d metadata_reviewer -W -c "SELECT COUNT(*) FROM properties;"
-```
-
-The expected count for a new database with the 305 seed is **53** (three mandatory plus 50 custom properties). If the count is only three, verify the startup environment variable and the seed-loader code. Plain `npm start` without the seed variable does not create the optional 305 properties on a fresh database.
 
 ---
 #### A8. Open the reviewer interface without logging in
@@ -378,57 +368,27 @@ A **shortened illustrative example** is shown below as a spreadsheet, with one c
 
 ## Properties
 
-Every project and sample has associated properties for which users can set values.
-The set of properties which can be set can be configured in `config/properties/`, which is a list of property objects:
+Project and sample metadata are described by property definitions stored in the database. The mandatory system properties (`project_name`, `project_description`, and `sample_name`) are defined in [`src/database/properties.yaml`](src/database/properties.yaml); do not edit that file to add custom properties.
+
+Custom property definitions can be managed through the **Properties** interface, which supports YAML export and import. The optional startup seed described above loads the public TRR305 definitions from [`config/examples/trr305_properties.yaml`](config/examples/trr305_properties.yaml), creating any missing keys. The YAML is a list of property objects. For example:
 
 ```yaml
-- key: bio_sample_id
+- key: read_sequencing_mode
   type: sample
   permission: read
+  entity: null
   data:
+    sortPriority: '-50'
+    regex: ''
+    description: Define the mode of sequencing, i.e single-end, pair-end, etc.
     type: input
-    name: Bio Sample ID
-    description: Identifer should start with SAMN
-    regex: ^SAMN[0-9]{1,10}$
-    examples:
-      valid:
-        - SAMN22222222
-      invalid:
-        - 123
-
-- key: case_control
-  type: sample
-  permission: read
-  data:
-    type: select
-    name: Case or Control
-    description: Part of the organism under study
+    name: Read Sequencing Mode
     options:
-      - case
-      - control
-      - both
-      - none
-    examples:
-      valid:
-        - case
-        - control
-      invalid:
-        - 123
+      - Single-end
+      - Paired-end
 ```
 
-Each property must have a `key`, `name` (displayed to users), `description` (for help associated with this property). `visible` can have values `user` (visible to the users), `admin` (visible to the admin), `always` (visible in all cases). If `entity` is set to either `project` or `sample`, the property can only be added to the respective entity.
-
-For input validation, there are several options:
-
-- if `options` are given, valid input must only be one of the given options.
-- if `regex` is given, all input must match the regex.
-
-Test cases that are checked when reading the file during runtime can be given as `valid` and `invalid`, where the values are taken as input and validation must return `true` and `false`, respectively.
-
-
-
-
-
+The `key` identifies a property; the top-level `type` specifies the entity scope (`project`, `sample`, or `both`), and `permission` specifies access. `entity: null` denotes a global property definition. The `data` object contains the display name, field type, description and applicable validation or vocabulary settings, such as `regex` and `options`. See the supplied property YAML for the complete TRR305 configuration. Template keys must refer to existing property definitions; defining a template alone does not initialize its properties.
 
 ## API
 
@@ -523,6 +483,10 @@ CREATE TABLE entity_columns (
     entity     BIGINT          NOT NULL REFERENCES entities(id),
     property   BIGINT          NOT NULL REFERENCES properties(id),
     sortindex  BIGINT          NOT NULL
+);
+
+```
+
 );
 
 ```
