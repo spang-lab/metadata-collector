@@ -138,6 +138,11 @@ The second command should report `Did not find any relations.` The application i
 
 Edit the existing `db` section in `config/config.yaml` to match the database:
 
+```
+nano /metadata-collector/config/config.yaml
+```
+
+
 ```yaml
 db:
   user: metadata_reviewer_user
